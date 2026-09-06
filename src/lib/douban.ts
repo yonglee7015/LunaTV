@@ -5,13 +5,11 @@
  */
 
 /**
- * 根据 NEXT_PUBLIC_DOUBAN_PROXY_TYPE 返回可达的豆瓣域名前缀。
- * 服务端直连 m.douban.com 常超时，配置为 cmliussss CDN 时切换到对应镜像域名。
+ * 返回服务端请求豆瓣数据的域名前缀。
+ * 服务器直连 m.douban.com 通常可达且较快，因此固定使用直连域名，
+ * 避免第三方 CDN(cmliussss)不稳定导致超时。
  */
 export function getDoubanBaseHost(): string {
-  const type = process.env.NEXT_PUBLIC_DOUBAN_PROXY_TYPE || 'direct';
-  if (type === 'cmliussss-cdn-tencent') return 'm.douban.cmliussss.net';
-  if (type === 'cmliussss-cdn-ali') return 'm.douban.cmliussss.com';
   return 'm.douban.com';
 }
 
